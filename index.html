@@ -1,604 +1,891 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
-
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Windy Dwi Putri | Portfolio Matcha</title>
-  <!-- Google Fonts & Font Awesome -->
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Custom Styles -->
-  <style>
-    * {
-      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-      scroll-behavior: smooth;
-    }
-
-    body {
-      background: #f2f8ec;
-      overflow-x: hidden;
-    }
-
-    .hero-blob {
-      position: absolute;
-      width: 400px;
-      height: 400px;
-      background: radial-gradient(circle, rgba(74, 222, 128, 0.15) 0%, rgba(34, 197, 94, 0.05) 70%);
-      border-radius: 60% 40% 50% 50%;
-      filter: blur(60px);
-      z-index: 0;
-      pointer-events: none;
-    }
-
-    .glass-card {
-      background: rgba(255, 255, 255, 0.7);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(74, 222, 128, 0.25);
-      transition: all 0.2s ease;
-    }
-
-    .timeline-dot {
-      position: relative;
-    }
-
-    .timeline-dot::before {
-      content: '';
-      position: absolute;
-      left: -2.5rem;
-      top: 1.8rem;
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: #22c55e;
-      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.2);
-      z-index: 2;
-    }
-
-    @media (max-width: 768px) {
-      .timeline-dot::before {
-        left: -1.2rem;
-        top: 1.5rem;
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Windy Dwi Putri | Portfolio Matcha</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Custom Styles -->
+    <style>
+      * {
+        font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+        scroll-behavior: smooth;
       }
-    }
 
-    .skill-chip {
-      transition: all 0.2s cubic-bezier(0.23, 1, 0.32, 1);
-    }
+      body {
+        background: #f2f8ec;
+        overflow-x: hidden;
+      }
 
-    .skill-chip:hover {
-      transform: translateY(-3px) scale(1.02);
-      box-shadow: 0 10px 20px -8px rgba(34, 197, 94, 0.4);
-    }
+      .hero-blob {
+        position: absolute;
+        width: 400px;
+        height: 400px;
+        background: radial-gradient(
+          circle,
+          rgba(74, 222, 128, 0.15) 0%,
+          rgba(34, 197, 94, 0.05) 70%
+        );
+        border-radius: 60% 40% 50% 50%;
+        filter: blur(60px);
+        z-index: 0;
+        pointer-events: none;
+      }
 
-    .project-card {
-      transition: all 0.3s ease;
-    }
+      .glass-card {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(74, 222, 128, 0.25);
+        transition: all 0.2s ease;
+      }
 
-    .project-card:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.15);
-    }
+      .timeline-dot {
+        position: relative;
+      }
 
-    .mobile-nav-link {
-      transition: color 0.2s;
-    }
-  </style>
-  <style>
-    .bg-matcha-soft {
-      background-color: #eef6e5;
-    }
-  </style>
-</head>
+      .timeline-dot::before {
+        content: "";
+        position: absolute;
+        left: -2.5rem;
+        top: 1.8rem;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: #22c55e;
+        box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.2);
+        z-index: 2;
+      }
 
-<body class="text-slate-800">
+      @media (max-width: 768px) {
+        .timeline-dot::before {
+          left: -1.2rem;
+          top: 1.5rem;
+        }
+      }
 
-  <div id="app-root">
-    <!-- Navbar -->
-    <nav class="fixed top-0 left-0 right-0 z-50 px-6 md:px-12 py-4" id="navbar">
-      <div class="max-w-7xl mx-auto glass-card rounded-2xl px-6 py-3 shadow-lg">
-        <div class="flex justify-between items-center">
-          <div class="flex items-center gap-2">
-            <div class="font-extrabold text-xl">
-              <span class="text-green-700">Windy </span>
-              <span class="text-emerald-600">Dwi Putri</span>
+      .skill-chip {
+        transition: all 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+      }
+
+      .skill-chip:hover {
+        transform: translateY(-3px) scale(1.02);
+        box-shadow: 0 10px 20px -8px rgba(34, 197, 94, 0.4);
+      }
+
+      .project-card {
+        transition: all 0.3s ease;
+      }
+
+      .project-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.15);
+      }
+
+      .mobile-nav-link {
+        transition: color 0.2s;
+      }
+    </style>
+    <style>
+      .bg-matcha-soft {
+        background-color: #eef6e5;
+      }
+    </style>
+  </head>
+
+  <body class="text-slate-800">
+    <div id="app-root">
+      <!-- Navbar -->
+      <nav
+        class="fixed top-0 left-0 right-0 z-50 px-6 md:px-12 py-4"
+        id="navbar"
+      >
+        <div
+          class="max-w-7xl mx-auto glass-card rounded-2xl px-6 py-3 shadow-lg"
+        >
+          <div class="flex justify-between items-center">
+            <div class="flex items-center gap-2">
+              <div class="font-extrabold text-xl">
+                <span class="text-green-700">Windy </span>
+                <span class="text-emerald-600">Dwi Putri</span>
+              </div>
             </div>
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex gap-8">
+              <a
+                href="#about"
+                class="text-slate-600 font-medium hover:text-green-600 transition duration-200 text-sm"
+                >Tentang</a
+              >
+              <a
+                href="#education"
+                class="text-slate-600 font-medium hover:text-green-600 transition duration-200 text-sm"
+                >Pendidikan</a
+              >
+              <a
+                href="#skills"
+                class="text-slate-600 font-medium hover:text-green-600 transition duration-200 text-sm"
+                >Keahlian</a
+              >
+              <a
+                href="#projects"
+                class="text-slate-600 font-medium hover:text-green-600 transition duration-200 text-sm"
+                >Proyek</a
+              >
+              <a
+                href="#certificate"
+                class="text-slate-600 font-medium hover:text-green-600 transition duration-200 text-sm"
+                >Sertifikat</a
+              >
+              <a
+                href="#contact"
+                class="text-slate-600 font-medium hover:text-green-600 transition duration-200 text-sm"
+                >Kontak</a
+              >
+            </div>
+            <!-- toggle button -->
+            <button
+              id="mobileMenuBtn"
+              class="md:hidden text-slate-700 text-2xl focus:outline-none"
+            >
+              <i class="fas fa-bars"></i>
+            </button>
           </div>
-          <!-- Desktop Menu -->
-          <div class="hidden md:flex gap-8">
-            <a href="#about"
-              class="text-slate-600 font-medium hover:text-green-600 transition duration-200 text-sm">Tentang</a>
-            <a href="#education"
-              class="text-slate-600 font-medium hover:text-green-600 transition duration-200 text-sm">Pendidikan</a>
-            <a href="#skills"
-              class="text-slate-600 font-medium hover:text-green-600 transition duration-200 text-sm">Keahlian</a>
-            <a href="#projects"
-              class="text-slate-600 font-medium hover:text-green-600 transition duration-200 text-sm">Proyek</a>
-            <a href="#certificate"
-              class="text-slate-600 font-medium hover:text-green-600 transition duration-200 text-sm">Sertifikat</a>
-            <a href="#contact"
-              class="text-slate-600 font-medium hover:text-green-600 transition duration-200 text-sm">Kontak</a>
+          <!-- Menu Panel -->
+          <div
+            id="mobileMenuPanel"
+            class="md:hidden mt-4 pt-4 border-t border-green-100 hidden flex-col gap-3 pb-2"
+          >
+            <a
+              href="#about"
+              class="mobile-nav-link text-slate-600 hover:text-green-600 py-1"
+              >Tentang</a
+            >
+            <a
+              href="#education"
+              class="mobile-nav-link text-slate-600 hover:text-green-600 py-1"
+              >Pendidikan</a
+            >
+            <a
+              href="#skills"
+              class="mobile-nav-link text-slate-600 hover:text-green-600 py-1"
+              >Keahlian</a
+            >
+            <a
+              href="#projects"
+              class="mobile-nav-link text-slate-600 hover:text-green-600 py-1"
+              >Proyek</a
+            >
+            <a
+              href="#certificate"
+              class="mobile-nav-link text-slate-600 hover:text-green-600 py-1"
+              >Sertifikat</a
+            >
+            <a
+              href="#contact"
+              class="mobile-nav-link text-slate-600 hover:text-green-600 py-1"
+              >Kontak</a
+            >
           </div>
-          <!-- toggle button -->
-          <button id="mobileMenuBtn" class="md:hidden text-slate-700 text-2xl focus:outline-none">
-            <i class="fas fa-bars"></i>
-          </button>
         </div>
-        <!-- Menu Panel -->
-        <div id="mobileMenuPanel" class="md:hidden mt-4 pt-4 border-t border-green-100 hidden flex-col gap-3 pb-2">
-          <a href="#about" class="mobile-nav-link text-slate-600 hover:text-green-600 py-1">Tentang</a>
-          <a href="#education" class="mobile-nav-link text-slate-600 hover:text-green-600 py-1">Pendidikan</a>
-          <a href="#skills" class="mobile-nav-link text-slate-600 hover:text-green-600 py-1">Keahlian</a>
-          <a href="#projects" class="mobile-nav-link text-slate-600 hover:text-green-600 py-1">Proyek</a>
-          <a href="#certificate" class="mobile-nav-link text-slate-600 hover:text-green-600 py-1">Sertifikat</a>
-          <a href="#contact" class="mobile-nav-link text-slate-600 hover:text-green-600 py-1">Kontak</a>
-        </div>
-      </div>
-    </nav>
+      </nav>
 
-    <section class="min-h-screen flex items-center justify-center relative pt-20">
-      <div class="hero-blob top-20 left-10"></div>
-      <div class="hero-blob bottom-20 right-10" style="width: 300px; height: 300px;"></div>
-      <div class="max-w-5xl mx-auto text-center px-6 relative z-10">
-        <h1 class="text-5xl md:text-7xl font-extrabold mb-6 leading-tight">
-          <span class="text-slate-800">Halo, Saya</span>
+      <section
+        class="min-h-screen flex items-center justify-center relative pt-20"
+      >
+        <div class="hero-blob top-20 left-10"></div>
+        <div
+          class="hero-blob bottom-20 right-10"
+          style="width: 300px; height: 300px"
+        ></div>
+        <div class="max-w-5xl mx-auto text-center px-6 relative z-10">
+          <h1 class="text-5xl md:text-7xl font-extrabold mb-6 leading-tight">
+            <span class="text-slate-800">Halo, Saya</span>
+            <span
+              class="block bg-gradient-to-r from-green-600 via-emerald-500 to-teal-500 bg-clip-text text-transparent mt-2"
+            >
+              Windy Dwi Putri
+            </span>
+          </h1>
+          <p class="text-xl text-slate-500 mb-8 max-w-2xl mx-auto">
+            Siswa PPLG | Web Developer | Creative Thinker
+          </p>
+          <div class="flex gap-4 justify-center flex-wrap">
+            <a
+              href="#projects"
+              class="px-8 py-3 bg-gradient-to-r from-green-600 to-emerald-600 text-white rounded-full font-semibold shadow-lg hover:shadow-xl transition-all hover:scale-105 inline-flex items-center gap-2"
+            >
+              <i class="fas fa-arrow-down"></i> Lihat Proyek
+            </a>
+            <a
+              href="#contact"
+              class="px-8 py-3 bg-white text-green-700 rounded-full font-semibold shadow-md hover:shadow-lg transition-all hover:scale-105 border border-green-200 inline-flex items-center gap-2"
+            >
+              <i class="fas fa-comment"></i> Hubungi Saya
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- About -->
+      <section id="about" class="max-w-7xl mx-auto px-6 py-24">
+        <div class="text-center mb-12">
           <span
-            class="block bg-gradient-to-r from-green-600 via-emerald-500 to-teal-500 bg-clip-text text-transparent mt-2">
-            Windy Dwi Putri
-          </span>
-        </h1>
-        <p class="text-xl text-slate-500 mb-8 max-w-2xl mx-auto">
-          Siswa PPLG | Web Developer | Creative Thinker
-        </p>
-        <div class="flex gap-4 justify-center flex-wrap">
-          <a href="#projects"
-            class="px-8 py-3 bg-gradient-to-r from-green-600 to-emerald-600 text-white rounded-full font-semibold shadow-lg hover:shadow-xl transition-all hover:scale-105 inline-flex items-center gap-2">
-            <i class="fas fa-arrow-down"></i> Lihat Proyek
+            class="text-green-600 text-sm font-semibold uppercase tracking-wider bg-green-100 px-4 py-1 rounded-full"
+            >Tentang Saya</span
+          >
+          <h2 class="text-3xl md:text-4xl font-bold mt-4 text-slate-800">
+            Kenali <span class="text-green-600">Diriku</span>
+          </h2>
+        </div>
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+          <div class="relative">
+            <div
+              class="w-64 h-64 md:w-80 md:h-80 bg-gradient-to-br from-green-200 to-emerald-100 rounded-full mx-auto flex items-center justify-center shadow-xl"
+            >
+              <div
+                class="w-56 h-56 md:w-72 md:h-72 rounded-full overflow-hidden shadow-inner"
+              >
+                <img
+                  src="img/profile.jpg"
+                  alt="Profile Windy"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+            </div>
+            <div
+              class="absolute -bottom-4 -right-4 bg-white rounded-full p-3 shadow-lg"
+            >
+              <i class="fas fa-code text-green-600 text-2xl"></i>
+            </div>
+          </div>
+          <div>
+            <p class="text-slate-600 leading-relaxed text-lg mb-6">
+              Saya adalah siswa SMK jurusan
+              <span class="font-bold text-green-600"
+                >PPLG (Pengembangan Perangkat Lunak dan Gim)</span
+              >.
+            </p>
+            <p class="text-slate-500 leading-relaxed mb-6">
+              Saya senang belajar teknologi baru dan menciptakan karya yang
+              bermanfaat bagi banyak orang. Saat ini saya fokus mengasah
+              kemampuan di bidang frontend development dan backend dasar.
+            </p>
+            <div class="flex gap-4 flex-wrap">
+              <div class="flex items-center gap-2">
+                <i class="fas fa-check-circle text-green-500"></i
+                ><span>Kreatif</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i class="fas fa-check-circle text-green-500"></i
+                ><span>Disiplin</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i class="fas fa-check-circle text-green-500"></i
+                ><span>Inovatif</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i class="fas fa-check-circle text-green-500"></i
+                ><span>Team Player</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Education -->
+      <section
+        id="education"
+        class="max-w-7xl mx-auto px-6 py-24 bg-gradient-to-r from-green-50/50 to-emerald-50/30 rounded-3xl my-8"
+      >
+        <div class="text-center mb-12">
+          <span
+            class="text-green-600 text-sm font-semibold uppercase tracking-wider bg-green-100 px-4 py-1 rounded-full"
+            >Perjalanan</span
+          >
+          <h2 class="text-3xl md:text-4xl font-bold mt-4 text-slate-800">
+            Riwayat <span class="text-green-600">Pendidikan</span>
+          </h2>
+        </div>
+        <div class="flex flex-col gap-8 max-w-3xl mx-auto">
+          <!-- item 1 -->
+          <div class="timeline-dot relative pl-8 md:pl-12">
+            <div
+              class="glass-card rounded-2xl p-6 hover:shadow-lg transition-all"
+            >
+              <div class="flex items-start gap-4">
+                <div
+                  class="w-12 h-12 bg-gradient-to-br from-green-400 to-emerald-500 rounded-xl flex items-center justify-center text-white text-xl shadow-md"
+                >
+                  <i class="fas fa-school"></i>
+                </div>
+                <div class="flex-1">
+                  <h3 class="text-xl font-bold text-slate-800">
+                    SDN Citapen 1
+                  </h3>
+                  <p class="text-green-600 text-sm font-semibold mt-1">
+                    2015 - 2021
+                  </p>
+                  <p class="text-slate-500 text-sm mt-2">
+                    Mengembangkan dasar-dasar pendidikan dan karakter
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- item 2 -->
+          <div class="timeline-dot relative pl-8 md:pl-12">
+            <div
+              class="glass-card rounded-2xl p-6 hover:shadow-lg transition-all"
+            >
+              <div class="flex items-start gap-4">
+                <div
+                  class="w-12 h-12 bg-gradient-to-br from-green-400 to-emerald-500 rounded-xl flex items-center justify-center text-white text-xl shadow-md"
+                >
+                  <i class="fas fa-building"></i>
+                </div>
+                <div class="flex-1">
+                  <h3 class="text-xl font-bold text-slate-800">
+                    SMP PGRI 1 Ciawi
+                  </h3>
+                  <p class="text-green-600 text-sm font-semibold mt-1">
+                    2021 - 2024
+                  </p>
+                  <p class="text-slate-500 text-sm mt-2">
+                    Memperdalam ilmu pengetahuan dan mulai mengenal teknologi
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- item 3 -->
+          <div class="timeline-dot relative pl-8 md:pl-12">
+            <div
+              class="glass-card rounded-2xl p-6 hover:shadow-lg transition-all"
+            >
+              <div class="flex items-start gap-4">
+                <div
+                  class="w-12 h-12 bg-gradient-to-br from-green-400 to-emerald-500 rounded-xl flex items-center justify-center text-white text-xl shadow-md"
+                >
+                  <i class="fas fa-laptop-code"></i>
+                </div>
+                <div class="flex-1">
+                  <h3 class="text-xl font-bold text-slate-800">
+                    SMK Wikrama Bogor
+                  </h3>
+                  <p class="text-green-600 text-sm font-semibold mt-1">
+                    2024 - Sekarang
+                  </p>
+                  <p class="text-slate-500 text-sm mt-2">
+                    Fokus pada PPLG dan pengembangan web profesional
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Skills -->
+      <section id="skills" class="max-w-7xl mx-auto px-6 py-24">
+        <div class="text-center mb-12">
+          <span
+            class="text-green-600 text-sm font-semibold uppercase tracking-wider bg-green-100 px-4 py-1 rounded-full"
+            >Kompetensi</span
+          >
+          <h2 class="text-3xl md:text-4xl font-bold mt-4 text-slate-800">
+            Keahlian <span class="text-green-600">Saya</span>
+          </h2>
+        </div>
+        <div class="flex flex-wrap justify-center gap-4">
+          <span
+            class="skill-chip bg-green-100 text-green-700 px-5 py-2 rounded-full font-medium shadow-sm hover:bg-green-200 hover:shadow-md hover:-translate-y-1 transition"
+            >HTML</span
+          >
+          <span
+            class="skill-chip bg-green-100 text-green-700 px-5 py-2 rounded-full font-medium shadow-sm hover:bg-green-200 hover:shadow-md hover:-translate-y-1 transition"
+            >CSS</span
+          >
+          <span
+            class="skill-chip bg-green-100 text-green-700 px-5 py-2 rounded-full font-medium shadow-sm hover:bg-green-200 hover:shadow-md hover:-translate-y-1 transition"
+            >JavaScript</span
+          >
+          <span
+            class="skill-chip bg-green-100 text-green-700 px-5 py-2 rounded-full font-medium shadow-sm hover:bg-green-200 hover:shadow-md hover:-translate-y-1 transition"
+            >PHP</span
+          >
+          <span
+            class="skill-chip bg-green-100 text-green-700 px-5 py-2 rounded-full font-medium shadow-sm hover:bg-green-200 hover:shadow-md hover:-translate-y-1 transition"
+            >Laravel</span
+          >
+          <span
+            class="skill-chip bg-green-100 text-green-700 px-5 py-2 rounded-full font-medium shadow-sm hover:bg-green-200 hover:shadow-md hover:-translate-y-1 transition"
+            >React</span
+          >
+          <span
+            class="skill-chip bg-green-100 text-green-700 px-5 py-2 rounded-full font-medium shadow-sm hover:bg-green-200 hover:shadow-md hover:-translate-y-1 transition"
+            >Tailwind</span
+          >
+        </div>
+      </section>
+
+      <!-- Projects -->
+      <section id="projects" class="max-w-7xl mx-auto px-6 py-24">
+        <div class="text-center mb-12">
+          <span
+            class="text-green-600 text-sm font-semibold uppercase tracking-wider bg-green-100 px-4 py-1 rounded-full"
+            >Portfolio</span
+          >
+          <h2 class="text-3xl md:text-4xl font-bold mt-4 text-slate-800">
+            Proyek <span class="text-green-600">Unggulan</span>
+          </h2>
+        </div>
+        <div class="grid md:grid-cols-2 lg:grid-cols-2 gap-6 max-w-4xl mx-auto">
+          <!-- project 1 -->
+          <a href="https://github.com/WindyDwiPutri185/Penggajian_Karyawan.git">
+            <div
+              class="project-card bg-white rounded-2xl overflow-hidden shadow-md border border-green-100"
+            >
+              <div
+                class="h-32 bg-gradient-to-r from-green-400 to-emerald-500 flex items-center justify-center text-white text-5xl"
+              >
+                <i class="fas fa-money-bill-wave"></i>
+              </div>
+              <div class="p-5">
+                <h3 class="text-lg font-bold text-slate-800">
+                  Penggajian Karyawan
+                </h3>
+                <p class="text-green-600 text-xs font-semibold mt-1">Laravel</p>
+                <p class="text-slate-500 text-sm mt-2">
+                  Aplikasi untuk mengatur penggajian karyawan
+                </p>
+              </div>
+            </div>
           </a>
-          <a href="#contact"
-            class="px-8 py-3 bg-white text-green-700 rounded-full font-semibold shadow-md hover:shadow-lg transition-all hover:scale-105 border border-green-200 inline-flex items-center gap-2">
-            <i class="fas fa-comment"></i> Hubungi Saya
+          <!-- project 2 -->
+          <a href="https://github.com/WindyDwiPutri185/Portofolio_WindyDP.git">
+            <div
+              class="project-card bg-white rounded-2xl overflow-hidden shadow-md border border-green-100"
+            >
+              <div
+                class="h-32 bg-gradient-to-r from-green-400 to-emerald-500 flex items-center justify-center text-white text-5xl"
+              >
+                <i class="fas fa-globe"></i>
+              </div>
+              <div class="p-5">
+                <h3 class="text-lg font-bold text-slate-800">Portfolio</h3>
+                <p class="text-green-600 text-xs font-semibold mt-1">
+                  HTML, CSS, JS + Tailwind
+                </p>
+                <p class="text-slate-500 text-sm mt-2">
+                  Website portfolio interaktif dengan animasi modern
+                </p>
+              </div>
+            </div>
+          </a>
+          <!-- project 3 -->
+          <a href="https://github.com/WindyDwiPutri185/Google-Translate.git">
+            <div
+              class="project-card bg-white rounded-2xl overflow-hidden shadow-md border border-green-100"
+            >
+              <div
+                class="h-32 bg-gradient-to-r from-green-400 to-emerald-500 flex items-center justify-center text-white text-5xl"
+              >
+                <i class="fas fa-language"></i>
+              </div>
+              <div class="p-5">
+                <h3 class="text-lg font-bold text-slate-800">
+                  Google Translate
+                </h3>
+                <p class="text-green-600 text-xs font-semibold mt-1">
+                  React JS & API
+                </p>
+                <p class="text-slate-500 text-sm mt-2">
+                  Aplikasi untuk menerjemahkan suatu kata
+                </p>
+              </div>
+            </div>
+          </a>
+          <!-- project 4 -->
+          <a href="https://github.com/WindyDwiPutri185/FE-Apotek.git">
+            <div
+              class="project-card bg-white rounded-2xl overflow-hidden shadow-md border border-green-100"
+            >
+              <div
+                class="h-32 bg-gradient-to-r from-green-400 to-emerald-500 flex items-center justify-center text-white text-5xl"
+              >
+                <i class="fas fa-pills"></i>
+              </div>
+              <div class="p-5">
+                <h3 class="text-lg font-bold text-slate-800">Apotek</h3>
+                <p class="text-green-600 text-xs font-semibold mt-1">
+                  React JS & API
+                </p>
+                <p class="text-slate-500 text-sm mt-2">
+                  Aplikasi untuk mengelola data obat dan transaksi apotek
+                </p>
+              </div>
+            </div>
           </a>
         </div>
-      </div>
-    </section>
-
-    <!-- About -->
-    <section id="about" class="max-w-7xl mx-auto px-6 py-24">
-      <div class="text-center mb-12">
-        <span
-          class="text-green-600 text-sm font-semibold uppercase tracking-wider bg-green-100 px-4 py-1 rounded-full">Tentang
-          Saya</span>
-        <h2 class="text-3xl md:text-4xl font-bold mt-4 text-slate-800">Kenali <span class="text-green-600">Diriku</span>
-        </h2>
-      </div>
-      <div class="grid md:grid-cols-2 gap-12 items-center">
-        <div class="relative">
-          <div
-            class="w-64 h-64 md:w-80 md:h-80 bg-gradient-to-br from-green-200 to-emerald-100 rounded-full mx-auto flex items-center justify-center shadow-xl">
-            <div class="w-56 h-56 md:w-72 md:h-72 rounded-full overflow-hidden shadow-inner">
-              <img src="img/profile.jpg" alt="Profile Windy" class="w-full h-full object-cover">
-            </div>
-          </div>
-          <div class="absolute -bottom-4 -right-4 bg-white rounded-full p-3 shadow-lg">
-            <i class="fas fa-code text-green-600 text-2xl"></i>
-          </div>
+      </section>
+      <!-- Certificate -->
+      <section id="certificate" class="max-w-7xl mx-auto px-6 py-24">
+        <div class="text-center mb-12">
+          <span
+            class="text-green-600 text-sm font-semibold uppercase tracking-wider bg-green-100 px-4 py-1 rounded-full"
+            >Certificate</span
+          >
+          <h2 class="text-3xl md:text-4xl font-bold mt-4 text-slate-800">
+            Sertifikat <span class="text-green-600">Keahlian</span>
+          </h2>
         </div>
-        <div>
-          <p class="text-slate-600 leading-relaxed text-lg mb-6">
-            Saya adalah siswa SMK jurusan <span class="font-bold text-green-600">PPLG (Pengembangan Perangkat Lunak dan
-              Gim)</span>.
-          </p>
-          <p class="text-slate-500 leading-relaxed mb-6">
-            Saya senang belajar teknologi baru dan menciptakan karya yang bermanfaat bagi banyak orang. Saat ini saya
-            fokus mengasah kemampuan di bidang frontend development dan backend dasar.
-          </p>
-          <div class="flex gap-4 flex-wrap">
-            <div class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i><span>Kreatif</span>
-            </div>
-            <div class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i><span>Disiplin</span>
-            </div>
-            <div class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i><span>Inovatif</span>
-            </div>
-            <div class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i><span>Team
-                Player</span></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Education -->
-    <section id="education"
-      class="max-w-7xl mx-auto px-6 py-24 bg-gradient-to-r from-green-50/50 to-emerald-50/30 rounded-3xl my-8">
-      <div class="text-center mb-12">
-        <span
-          class="text-green-600 text-sm font-semibold uppercase tracking-wider bg-green-100 px-4 py-1 rounded-full">Perjalanan</span>
-        <h2 class="text-3xl md:text-4xl font-bold mt-4 text-slate-800">Riwayat <span
-            class="text-green-600">Pendidikan</span></h2>
-      </div>
-      <div class="flex flex-col gap-8 max-w-3xl mx-auto">
-        <!-- item 1 -->
-        <div class="timeline-dot relative pl-8 md:pl-12">
-          <div class="glass-card rounded-2xl p-6 hover:shadow-lg transition-all">
-            <div class="flex items-start gap-4">
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Dicoding JS -->
+          <a href="img/Sertifikat Dicoding JS.jpg" target="_blank">
+            <div
+              class="project-card bg-white rounded-2xl overflow-hidden shadow-md border border-green-100"
+            >
               <div
-                class="w-12 h-12 bg-gradient-to-br from-green-400 to-emerald-500 rounded-xl flex items-center justify-center text-white text-xl shadow-md">
-                <i class="fas fa-school"></i>
+                class="h-50 flex items-center justify-center text-white text-5xl"
+              >
+                <img
+                  src="img/Sertifikat Dicoding JS.jpg"
+                  alt="Dicoding JS"
+                  class="w-full h-full object-contain"
+                />
               </div>
-              <div class="flex-1">
-                <h3 class="text-xl font-bold text-slate-800">SDN Citapen 1</h3>
-                <p class="text-green-600 text-sm font-semibold mt-1">2015 - 2021</p>
-                <p class="text-slate-500 text-sm mt-2">Mengembangkan dasar-dasar pendidikan dan karakter</p>
+              <div class="p-5">
+                <h3 class="text-lg font-bold text-slate-800">Dicoding JS</h3>
               </div>
             </div>
-          </div>
-        </div>
-        <!-- item 2 -->
-        <div class="timeline-dot relative pl-8 md:pl-12">
-          <div class="glass-card rounded-2xl p-6 hover:shadow-lg transition-all">
-            <div class="flex items-start gap-4">
+          </a>
+          <!-- Dicoding Dasar -->
+          <a href="img/Sertifikat Dicoding.jpg" target="_blank">
+            <div
+              class="project-card bg-white rounded-2xl overflow-hidden shadow-md border border-green-100"
+            >
               <div
-                class="w-12 h-12 bg-gradient-to-br from-green-400 to-emerald-500 rounded-xl flex items-center justify-center text-white text-xl shadow-md">
-                <i class="fas fa-building"></i>
+                class="h-50 bg-gradient-to-r from-green-400 to-emerald-500 flex items-center justify-center text-white text-5xl"
+              >
+                <img
+                  src="img/Sertifikat Dicoding.jpg"
+                  alt="Dicoding Dasar"
+                  class="w-full h-full object-contain"
+                />
               </div>
-              <div class="flex-1">
-                <h3 class="text-xl font-bold text-slate-800">SMP PGRI 1 Ciawi</h3>
-                <p class="text-green-600 text-sm font-semibold mt-1">2021 - 2024</p>
-                <p class="text-slate-500 text-sm mt-2">Memperdalam ilmu pengetahuan dan mulai mengenal teknologi</p>
+              <div class="p-5">
+                <h3 class="text-lg font-bold text-slate-800">
+                  Dicoding Dasar Pemrograman Web
+                </h3>
               </div>
             </div>
-          </div>
-        </div>
-        <!-- item 3 -->
-        <div class="timeline-dot relative pl-8 md:pl-12">
-          <div class="glass-card rounded-2xl p-6 hover:shadow-lg transition-all">
-            <div class="flex items-start gap-4">
+          </a>
+          <!-- K3 -->
+          <a
+            href="img/Sertifikat E-Learning K3 Windy Dwi Putri_page-0001.jpg"
+            target="_blank"
+          >
+            <div
+              class="project-card bg-white rounded-2xl overflow-hidden shadow-md border border-green-100"
+            >
               <div
-                class="w-12 h-12 bg-gradient-to-br from-green-400 to-emerald-500 rounded-xl flex items-center justify-center text-white text-xl shadow-md">
-                <i class="fas fa-laptop-code"></i>
+                class="h-50 bg-gradient-to-r from-green-400 to-emerald-500 flex items-center justify-center text-white text-5xl"
+              >
+                <img
+                  src="img/Sertifikat E-Learning K3 Windy Dwi Putri_page-0001.jpg"
+                  alt="K3"
+                  class="w-full h-full object-contain"
+                />
               </div>
-              <div class="flex-1">
-                <h3 class="text-xl font-bold text-slate-800">SMK Wikrama Bogor</h3>
-                <p class="text-green-600 text-sm font-semibold mt-1">2024 - Sekarang</p>
-                <p class="text-slate-500 text-sm mt-2">Fokus pada PPLG dan pengembangan web profesional</p>
+              <div class="p-5">
+                <h3 class="text-lg font-bold text-slate-800">E-Learning K3</h3>
               </div>
             </div>
-          </div>
+          </a>
         </div>
-      </div>
-    </section>
-
-    <!-- Skills -->
-    <section id="skills" class="max-w-7xl mx-auto px-6 py-24">
-      <div class="text-center mb-12">
-        <span
-          class="text-green-600 text-sm font-semibold uppercase tracking-wider bg-green-100 px-4 py-1 rounded-full">Kompetensi</span>
-        <h2 class="text-3xl md:text-4xl font-bold mt-4 text-slate-800">Keahlian <span class="text-green-600">Saya</span>
-        </h2>
-      </div>
-      <div class="flex flex-wrap justify-center gap-4">
-        <span
-          class="skill-chip bg-green-100 text-green-700 px-5 py-2 rounded-full font-medium shadow-sm hover:bg-green-200 hover:shadow-md hover:-translate-y-1 transition">HTML</span>
-        <span
-          class="skill-chip bg-green-100 text-green-700 px-5 py-2 rounded-full font-medium shadow-sm hover:bg-green-200 hover:shadow-md hover:-translate-y-1 transition">CSS</span>
-        <span
-          class="skill-chip bg-green-100 text-green-700 px-5 py-2 rounded-full font-medium shadow-sm hover:bg-green-200 hover:shadow-md hover:-translate-y-1 transition">JavaScript</span>
-        <span
-          class="skill-chip bg-green-100 text-green-700 px-5 py-2 rounded-full font-medium shadow-sm hover:bg-green-200 hover:shadow-md hover:-translate-y-1 transition">PHP</span>
-        <span
-          class="skill-chip bg-green-100 text-green-700 px-5 py-2 rounded-full font-medium shadow-sm hover:bg-green-200 hover:shadow-md hover:-translate-y-1 transition">Laravel</span>
-        <span
-          class="skill-chip bg-green-100 text-green-700 px-5 py-2 rounded-full font-medium shadow-sm hover:bg-green-200 hover:shadow-md hover:-translate-y-1 transition">React</span>
-        <span
-          class="skill-chip bg-green-100 text-green-700 px-5 py-2 rounded-full font-medium shadow-sm hover:bg-green-200 hover:shadow-md hover:-translate-y-1 transition">Tailwind</span>
-      </div>
-    </section>
-
-    <!-- Projects -->
-    <section id="projects" class="max-w-7xl mx-auto px-6 py-24">
-      <div class="text-center mb-12">
-        <span
-          class="text-green-600 text-sm font-semibold uppercase tracking-wider bg-green-100 px-4 py-1 rounded-full">Portfolio</span>
-        <h2 class="text-3xl md:text-4xl font-bold mt-4 text-slate-800">Proyek <span
-            class="text-green-600">Unggulan</span></h2>
-      </div>
-      <div class="grid md:grid-cols-2 lg:grid-cols-2 gap-6 max-w-4xl mx-auto">
-        <!-- project 1 -->
-        <div class="project-card bg-white rounded-2xl overflow-hidden shadow-md border border-green-100">
-          <div
-            class="h-32 bg-gradient-to-r from-green-400 to-emerald-500 flex items-center justify-center text-white text-5xl">
-            <i class="fas fa-money-bill-wave"></i>
-          </div>
-          <div class="p-5">
-            <h3 class="text-lg font-bold text-slate-800">Penggajian Karyawan</h3>
-            <p class="text-green-600 text-xs font-semibold mt-1">Laravel</p>
-            <p class="text-slate-500 text-sm mt-2">Aplikasi untuk mengatur penggajian karyawan</p>
-          </div>
-        </div>
-        <!-- project 2 -->
-        <div class="project-card bg-white rounded-2xl overflow-hidden shadow-md border border-green-100">
-          <div
-            class="h-32 bg-gradient-to-r from-green-400 to-emerald-500 flex items-center justify-center text-white text-5xl">
-            <i class="fas fa-globe"></i>
-          </div>
-          <div class="p-5">
-            <h3 class="text-lg font-bold text-slate-800">Portfolio Modern</h3>
-            <p class="text-green-600 text-xs font-semibold mt-1">HTML, CSS, JS + Tailwind</p>
-            <p class="text-slate-500 text-sm mt-2">Website portfolio interaktif dengan animasi modern</p>
-          </div>
-        </div>
-        <!-- project 3 -->
-        <div class="project-card bg-white rounded-2xl overflow-hidden shadow-md border border-green-100">
-          <div
-            class="h-32 bg-gradient-to-r from-green-400 to-emerald-500 flex items-center justify-center text-white text-5xl">
-            <i class="fas fa-language"></i>
-          </div>
-          <div class="p-5">
-            <h3 class="text-lg font-bold text-slate-800">Google Translate</h3>
-            <p class="text-green-600 text-xs font-semibold mt-1">React JS & API</p>
-            <p class="text-slate-500 text-sm mt-2">Aplikasi untuk menerjemahkan suatu kata</p>
-          </div>
-        </div>
-        <!-- project 4 -->
-        <div class="project-card bg-white rounded-2xl overflow-hidden shadow-md border border-green-100">
-          <div
-            class="h-32 bg-gradient-to-r from-green-400 to-emerald-500 flex items-center justify-center text-white text-5xl">
-            <i class="fas fa-pills"></i>
-          </div>
-          <div class="p-5">
-            <h3 class="text-lg font-bold text-slate-800">Apotek</h3>
-            <p class="text-green-600 text-xs font-semibold mt-1">React JS & API</p>
-            <p class="text-slate-500 text-sm mt-2">Aplikasi untuk mengelola data obat dan transaksi apotek</p>
-          </div>
-        </div>
-      </div>
-    </section>
-    <!-- Certificate -->
-    <section id="certificate" class="max-w-7xl mx-auto px-6 py-24">
-      <div class="text-center mb-12">
-        <span
-          class="text-green-600 text-sm font-semibold uppercase tracking-wider bg-green-100 px-4 py-1 rounded-full">Certificate</span>
-        <h2 class="text-3xl md:text-4xl font-bold mt-4 text-slate-800">Sertifikat <span
-            class="text-green-600">Keahlian</span></h2>
-      </div>
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- Dicoding JS -->
-        <a href="img/Sertifikat Dicoding JS.jpg" target="_blank">
-          <div class="project-card bg-white rounded-2xl overflow-hidden shadow-md border border-green-100">
-            <div class="h-50 flex items-center justify-center text-white text-5xl">
-              <img src="img/Sertifikat Dicoding JS.jpg" alt="Dicoding JS" class="w-full h-full object-contain">
-            </div>
-            <div class="p-5">
-              <h3 class="text-lg font-bold text-slate-800">Dicoding JS</h3>
-            </div>
-          </div>
-        </a>
-        <!-- Dicoding Dasar -->
-        <a href="img/Sertifikat Dicoding.jpg" target="_blank">
-          <div class="project-card bg-white rounded-2xl overflow-hidden shadow-md border border-green-100">
+        <br />
+        <br />
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- IGDX -->
+          <a
+            href="img/E-Sertifikat - Windy Dwi Putri_page-0001.jpg"
+            target="_blank"
+          >
             <div
-              class="h-50 bg-gradient-to-r from-green-400 to-emerald-500 flex items-center justify-center text-white text-5xl">
-              <img src="img/Sertifikat Dicoding.jpg" alt="Dicoding Dasar" class="w-full h-full object-contain">
+              class="project-card bg-white rounded-2xl overflow-hidden shadow-md border border-green-100"
+            >
+              <div
+                class="h-50 flex items-center justify-center text-white text-5xl"
+              >
+                <img
+                  src="img/E-Sertifikat - Windy Dwi Putri_page-0001.jpg"
+                  alt="IGDX"
+                  class="w-full h-full object-contain"
+                />
+              </div>
+              <div class="p-5">
+                <h3 class="text-lg font-bold text-slate-800">IGDX</h3>
+              </div>
             </div>
-            <div class="p-5">
-              <h3 class="text-lg font-bold text-slate-800">Dicoding Dasar Pemrograman Web</h3>
-            </div>
-          </div>
-        </a>
-        <!-- K3 -->
-        <a href="img/Sertifikat E-Learning K3 Windy Dwi Putri_page-0001.jpg" target="_blank">
-          <div class="project-card bg-white rounded-2xl overflow-hidden shadow-md border border-green-100">
+          </a>
+          <!-- IBM 1 -->
+          <a
+            href="img/Completion Certificate _ SkillsBuild 1_page-0001.jpg"
+            target="_blank"
+          >
             <div
-              class="h-50 bg-gradient-to-r from-green-400 to-emerald-500 flex items-center justify-center text-white text-5xl">
-              <img src="img/Sertifikat E-Learning K3 Windy Dwi Putri_page-0001.jpg" alt="K3"
-                class="w-full h-full object-contain">
+              class="project-card bg-white rounded-2xl overflow-hidden shadow-md border border-green-100"
+            >
+              <div
+                class="h-50 bg-gradient-to-r from-green-400 to-emerald-500 flex items-center justify-center text-white text-5xl"
+              >
+                <img
+                  src="img/Completion Certificate _ SkillsBuild 1_page-0001.jpg"
+                  alt="IBM 1"
+                  class="w-full h-full object-contain"
+                />
+              </div>
+              <div class="p-5">
+                <h3 class="text-lg font-bold text-slate-800">IBM 1</h3>
+              </div>
             </div>
-            <div class="p-5">
-              <h3 class="text-lg font-bold text-slate-800">E-Learning K3</h3>
-            </div>
-          </div>
-        </a>
-      </div>
-      <br /> <br />
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- IGDX -->
-        <a href="img/E-Sertifikat - Windy Dwi Putri_page-0001.jpg" target="_blank">
-          <div class="project-card bg-white rounded-2xl overflow-hidden shadow-md border border-green-100">
-            <div class="h-50 flex items-center justify-center text-white text-5xl">
-              <img src="img/E-Sertifikat - Windy Dwi Putri_page-0001.jpg" alt="IGDX"
-                class="w-full h-full object-contain">
-            </div>
-            <div class="p-5">
-              <h3 class="text-lg font-bold text-slate-800">IGDX</h3>
-            </div>
-          </div>
-        </a>
-        <!-- IBM 1 -->
-        <a href="img/Completion Certificate _ SkillsBuild 1_page-0001.jpg" target="_blank">
-          <div class="project-card bg-white rounded-2xl overflow-hidden shadow-md border border-green-100">
+          </a>
+          <!-- IBM 2 -->
+          <a
+            href="img/Completion Certificate _ SkillsBuild 2_page-0001.jpg"
+            target="_blank"
+          >
             <div
-              class="h-50 bg-gradient-to-r from-green-400 to-emerald-500 flex items-center justify-center text-white text-5xl">
-              <img src="img/Completion Certificate _ SkillsBuild 1_page-0001.jpg" alt="IBM 1"
-                class="w-full h-full object-contain">
+              class="project-card bg-white rounded-2xl overflow-hidden shadow-md border border-green-100"
+            >
+              <div
+                class="h-50 bg-gradient-to-r from-green-400 to-emerald-500 flex items-center justify-center text-white text-5xl"
+              >
+                <img
+                  src="img/Completion Certificate _ SkillsBuild 2_page-0001.jpg"
+                  alt="IBM 2"
+                  class="w-full h-full object-contain"
+                />
+              </div>
+              <div class="p-5">
+                <h3 class="text-lg font-bold text-slate-800">IBM 2</h3>
+              </div>
             </div>
-            <div class="p-5">
-              <h3 class="text-lg font-bold text-slate-800">IBM 1</h3>
-            </div>
-          </div>
-        </a>
-        <!-- IBM 2 -->
-        <a href="img/Completion Certificate _ SkillsBuild 2_page-0001.jpg" target="_blank">
-          <div class="project-card bg-white rounded-2xl overflow-hidden shadow-md border border-green-100">
+          </a>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact" class="max-w-7xl mx-auto px-6 py-24">
+        <div class="text-center mb-12">
+          <span
+            class="text-green-600 text-sm font-semibold uppercase tracking-wider bg-green-100 px-4 py-1 rounded-full"
+            >Hubungi Saya</span
+          >
+          <h2 class="text-3xl md:text-4xl font-bold mt-4 text-slate-800">
+            Mari <span class="text-green-600">Berkolaborasi</span>
+          </h2>
+        </div>
+        <div class="grid md:grid-cols-4 gap-5">
+          <a
+            href="mailto:windydwiputri@smkwikrama.sch.id"
+            target="_blank"
+            class="glass-card rounded-2xl p-5 text-center hover:shadow-lg transition-all hover:-translate-y-1 group"
+          >
             <div
-              class="h-50 bg-gradient-to-r from-green-400 to-emerald-500 flex items-center justify-center text-white text-5xl">
-              <img src="img/Completion Certificate _ SkillsBuild 2_page-0001.jpg" alt="IBM 2"
-                class="w-full h-full object-contain">
+              class="w-16 h-16 bg-red-500 rounded-full flex items-center justify-center text-white text-2xl mx-auto mb-3 shadow-md group-hover:scale-110 transition-transform"
+            >
+              <i class="fas fa-envelope"></i>
             </div>
-            <div class="p-5">
-              <h3 class="text-lg font-bold text-slate-800">IBM 2</h3>
+
+            <h3 class="font-bold text-slate-700">Email</h3>
+            <p class="text-slate-400 text-xs mt-1">
+              windydwiputri@smkwikrama.sch.id
+            </p>
+          </a>
+          <a
+            href="https://www.instagram.com/windydputri_12/"
+            target="_blank"
+            class="glass-card rounded-2xl p-5 text-center hover:shadow-lg transition-all hover:-translate-y-1 group"
+          >
+            <div
+              class="w-16 h-16 bg-pink-600 rounded-full flex items-center justify-center text-white text-2xl mx-auto mb-3 shadow-md group-hover:scale-110 transition-transform"
+            >
+              <i class="fab fa-instagram"></i>
             </div>
-          </div>
-        </a>
-      </div>
-    </section>
-
-    <!-- Contact -->
-    <section id="contact" class="max-w-7xl mx-auto px-6 py-24">
-      <div class="text-center mb-12">
-        <span
-          class="text-green-600 text-sm font-semibold uppercase tracking-wider bg-green-100 px-4 py-1 rounded-full">Hubungi
-          Saya</span>
-        <h2 class="text-3xl md:text-4xl font-bold mt-4 text-slate-800">Mari <span
-            class="text-green-600">Berkolaborasi</span></h2>
-      </div>
-      <div class="grid md:grid-cols-4 gap-5">
-        <a href="mailto:windydwiputri@smkwikrama.sch.id" target="_blank"
-          class="glass-card rounded-2xl p-5 text-center hover:shadow-lg transition-all hover:-translate-y-1 group">
-
-          <div
-            class="w-16 h-16 bg-red-500 rounded-full flex items-center justify-center text-white text-2xl mx-auto mb-3 shadow-md group-hover:scale-110 transition-transform">
-            <i class="fas fa-envelope"></i>
-          </div>
-
-          <h3 class="font-bold text-slate-700">Email</h3>
-          <p class="text-slate-400 text-xs mt-1">
-            windydwiputri@smkwikrama.sch.id
+            <h3 class="font-bold text-slate-700">Instagram</h3>
+            <p class="text-slate-400 text-xs mt-1">@windydputri_12</p>
+          </a>
+          <a
+            href="https://github.com/WindyDwiPutri185/Portofolio_WindyDP.git"
+            target="_blank"
+            class="glass-card rounded-2xl p-5 text-center hover:shadow-lg transition-all hover:-translate-y-1 group"
+          >
+            <div
+              class="w-16 h-16 bg-gray-800 rounded-full flex items-center justify-center text-white text-2xl mx-auto mb-3 shadow-md group-hover:scale-110 transition-transform"
+            >
+              <i class="fab fa-github"></i>
+            </div>
+            <h3 class="font-bold text-slate-700">GitHub</h3>
+            <p class="text-slate-400 text-xs mt-1">WindyDwiPutri185</p>
+          </a>
+          <a
+            href="www.linkedin.com/in/windy-dwi-putri-626040343"
+            target="_blank"
+            class="glass-card rounded-2xl p-5 text-center hover:shadow-lg transition-all hover:-translate-y-1 group"
+          >
+            <div
+              class="w-16 h-16 bg-blue-700 rounded-full flex items-center justify-center text-white text-2xl mx-auto mb-3 shadow-md group-hover:scale-110 transition-transform"
+            >
+              <i class="fab fa-linkedin"></i>
+            </div>
+            <h3 class="font-bold text-slate-700">LinkedIn</h3>
+            <p class="text-slate-400 text-xs mt-1">Windy Dwi Putri</p>
+          </a>
+        </div>
+        <div class="mt-10 text-center">
+          <p class="text-slate-500 mb-3">
+            <i class="fas fa-envelope text-green-500 mr-2"></i>
+            Atau kirim pesan langsung ke email saya
           </p>
-        </a>
-        <a href="https://www.instagram.com/windydputri_12/" target="_blank"
-          class="glass-card rounded-2xl p-5 text-center hover:shadow-lg transition-all hover:-translate-y-1 group">
-          <div
-            class="w-16 h-16 bg-pink-600 rounded-full flex items-center justify-center text-white text-2xl mx-auto mb-3 shadow-md group-hover:scale-110 transition-transform">
-            <i class="fab fa-instagram"></i>
-          </div>
-          <h3 class="font-bold text-slate-700">Instagram</h3>
-          <p class="text-slate-400 text-xs mt-1">@windydputri_12</p>
-        </a>
-        <a href="https://github.com/WindyDwiPutri185/Portofolio_WindyDP.git" target="_blank"
-          class="glass-card rounded-2xl p-5 text-center hover:shadow-lg transition-all hover:-translate-y-1 group">
-          <div
-            class="w-16 h-16 bg-gray-800 rounded-full flex items-center justify-center text-white text-2xl mx-auto mb-3 shadow-md group-hover:scale-110 transition-transform">
-            <i class="fab fa-github"></i>
-          </div>
-          <h3 class="font-bold text-slate-700">GitHub</h3>
-          <p class="text-slate-400 text-xs mt-1">WindyDwiPutri185</p>
-        </a>
-        <a href="www.linkedin.com/in/windy-dwi-putri-626040343" target="_blank"
-          class="glass-card rounded-2xl p-5 text-center hover:shadow-lg transition-all hover:-translate-y-1 group">
-          <div
-            class="w-16 h-16 bg-blue-700 rounded-full flex items-center justify-center text-white text-2xl mx-auto mb-3 shadow-md group-hover:scale-110 transition-transform">
-            <i class="fab fa-linkedin"></i>
-          </div>
-          <h3 class="font-bold text-slate-700">LinkedIn</h3>
-          <p class="text-slate-400 text-xs mt-1">Windy Dwi Putri</p>
-        </a>
-      </div>
-      <div class="mt-10 text-center">
-        <p class="text-slate-500 mb-3">
-          <i class="fas fa-envelope text-green-500 mr-2"></i>
-          Atau kirim pesan langsung ke email saya
-        </p>
 
-        <a href="mailto:windydwiputri@smkwikrama.sch.id?subject=Halo%20Windy&body=Halo%20saya%20ingin%20menghubungi%20Anda"
-          class="inline-flex items-center gap-2 text-green-600 font-semibold hover:text-green-700 transition">
-          Kirim Email
-          <i class="fas fa-arrow-right"></i>
-        </a>
-      </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="bg-gradient-to-r from-green-900 to-emerald-900 text-white text-center py-8">
-      <div class="max-w-7xl mx-auto px-6">
-        <div class="flex justify-center gap-6 mb-4">
-          <a href="https://www.instagram.com/windydputri_12/" target="_blank" class="hover:text-green-300 transition"><i
-              class="fab fa-instagram"></i></a>
-          <a href="https://github.com/WindyDwiPutri185/Portofolio_WindyDP.git" target="_blank"
-            class="hover:text-green-300 transition"><i class="fab fa-github"></i></a>
-          <a href="www.linkedin.com/in/windy-dwi-putri-626040343" target="_blank"
-            class="hover:text-green-300 transition"><i class="fab fa-linkedin"></i></a>
+          <a
+            href="mailto:windydwiputri@smkwikrama.sch.id?subject=Halo%20Windy&body=Halo%20saya%20ingin%20menghubungi%20Anda"
+            class="inline-flex items-center gap-2 text-green-600 font-semibold hover:text-green-700 transition"
+          >
+            Kirim Email
+            <i class="fas fa-arrow-right"></i>
+          </a>
         </div>
-        <p>© 2026 Windy Dwi Putri | Dibuat menggunakan HTML, Tailwind, CSS & JavaScript</p>
-        <p class="text-green-300 text-sm mt-2">PPLG Student | Future Fullstack Developer</p>
-      </div>
-    </footer>
-  </div>
+      </section>
 
-  <script>
-    (function () {
-      // Mobile menu toggle
-      const menuBtn = document.getElementById('mobileMenuBtn');
-      const menuPanel = document.getElementById('mobileMenuPanel');
-      if (menuBtn && menuPanel) {
-        menuBtn.addEventListener('click', () => {
-          menuPanel.classList.toggle('hidden');
-          // optional icon swap
-          const icon = menuBtn.querySelector('i');
-          if (icon) {
-            if (menuPanel.classList.contains('hidden')) {
-              icon.classList.remove('fa-times');
-              icon.classList.add('fa-bars');
-            } else {
-              icon.classList.remove('fa-bars');
-              icon.classList.add('fa-times');
-            }
-          }
-        });
-        const mobileLinks = menuPanel.querySelectorAll('a');
-        mobileLinks.forEach(link => {
-          link.addEventListener('click', () => {
-            menuPanel.classList.add('hidden');
-            const icon = menuBtn.querySelector('i');
+      <!-- Footer -->
+      <footer
+        class="bg-gradient-to-r from-green-900 to-emerald-900 text-white text-center py-8"
+      >
+        <div class="max-w-7xl mx-auto px-6">
+          <div class="flex justify-center gap-6 mb-4">
+            <a
+              href="https://www.instagram.com/windydputri_12/"
+              target="_blank"
+              class="hover:text-green-300 transition"
+              ><i class="fab fa-instagram"></i
+            ></a>
+            <a
+              href="https://github.com/WindyDwiPutri185/Portofolio_WindyDP.git"
+              target="_blank"
+              class="hover:text-green-300 transition"
+              ><i class="fab fa-github"></i
+            ></a>
+            <a
+              href="www.linkedin.com/in/windy-dwi-putri-626040343"
+              target="_blank"
+              class="hover:text-green-300 transition"
+              ><i class="fab fa-linkedin"></i
+            ></a>
+          </div>
+          <p>
+            © 2026 Windy Dwi Putri | Dibuat menggunakan HTML, Tailwind, CSS &
+            JavaScript
+          </p>
+          <p class="text-green-300 text-sm mt-2">
+            PPLG Student | Future Fullstack Developer
+          </p>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        // Mobile menu toggle
+        const menuBtn = document.getElementById("mobileMenuBtn");
+        const menuPanel = document.getElementById("mobileMenuPanel");
+        if (menuBtn && menuPanel) {
+          menuBtn.addEventListener("click", () => {
+            menuPanel.classList.toggle("hidden");
+            // optional icon swap
+            const icon = menuBtn.querySelector("i");
             if (icon) {
-              icon.classList.remove('fa-times');
-              icon.classList.add('fa-bars');
+              if (menuPanel.classList.contains("hidden")) {
+                icon.classList.remove("fa-times");
+                icon.classList.add("fa-bars");
+              } else {
+                icon.classList.remove("fa-bars");
+                icon.classList.add("fa-times");
+              }
             }
           });
-        });
-      }
-
-      const sections = document.querySelectorAll('section[id]');
-      const navLinks = document.querySelectorAll('nav a, .mobile-nav-link');
-
-      function updateActiveLink() {
-        let current = '';
-        const scrollPos = window.scrollY + 150;
-        sections.forEach(section => {
-          const sectionTop = section.offsetTop;
-          const sectionHeight = section.clientHeight;
-          if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
-            current = section.getAttribute('id');
-          }
-        });
-        navLinks.forEach(link => {
-          link.classList.remove('text-green-600', 'font-semibold');
-          link.classList.add('text-slate-600', 'font-medium');
-          const href = link.getAttribute('href');
-          if (href && href === `#${current}`) {
-            link.classList.remove('text-slate-600');
-            link.classList.add('text-green-600', 'font-semibold');
-          }
-        });
-      }
-
-      window.addEventListener('scroll', updateActiveLink);
-      window.addEventListener('load', updateActiveLink);
-
-      window.addEventListener('resize', function () {
-        if (window.innerWidth >= 768 && menuPanel && !menuPanel.classList.contains('hidden')) {
-          menuPanel.classList.add('hidden');
-          const icon = menuBtn.querySelector('i');
-          if (icon) {
-            icon.classList.remove('fa-times');
-            icon.classList.add('fa-bars');
-          }
+          const mobileLinks = menuPanel.querySelectorAll("a");
+          mobileLinks.forEach((link) => {
+            link.addEventListener("click", () => {
+              menuPanel.classList.add("hidden");
+              const icon = menuBtn.querySelector("i");
+              if (icon) {
+                icon.classList.remove("fa-times");
+                icon.classList.add("fa-bars");
+              }
+            });
+          });
         }
-      });
-    })();
-  </script>
-</body>
 
+        const sections = document.querySelectorAll("section[id]");
+        const navLinks = document.querySelectorAll("nav a, .mobile-nav-link");
+
+        function updateActiveLink() {
+          let current = "";
+          const scrollPos = window.scrollY + 150;
+          sections.forEach((section) => {
+            const sectionTop = section.offsetTop;
+            const sectionHeight = section.clientHeight;
+            if (
+              scrollPos >= sectionTop &&
+              scrollPos < sectionTop + sectionHeight
+            ) {
+              current = section.getAttribute("id");
+            }
+          });
+          navLinks.forEach((link) => {
+            link.classList.remove("text-green-600", "font-semibold");
+            link.classList.add("text-slate-600", "font-medium");
+            const href = link.getAttribute("href");
+            if (href && href === `#${current}`) {
+              link.classList.remove("text-slate-600");
+              link.classList.add("text-green-600", "font-semibold");
+            }
+          });
+        }
+
+        window.addEventListener("scroll", updateActiveLink);
+        window.addEventListener("load", updateActiveLink);
+
+        window.addEventListener("resize", function () {
+          if (
+            window.innerWidth >= 768 &&
+            menuPanel &&
+            !menuPanel.classList.contains("hidden")
+          ) {
+            menuPanel.classList.add("hidden");
+            const icon = menuBtn.querySelector("i");
+            if (icon) {
+              icon.classList.remove("fa-times");
+              icon.classList.add("fa-bars");
+            }
+          }
+        });
+      })();
+    </script>
+  </body>
 </html>
